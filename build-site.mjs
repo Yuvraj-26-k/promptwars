@@ -11,7 +11,7 @@ for (const [path, type] of Object.entries(types)) {
   assets['/' + path] = { type, data: (await readFile(path)).toString('base64') };
 }
 // Ship one ES module with the planner, provider, and chat guard used by Node.
-const modules = ['plan.js', 'air-service.js', 'chat-guard.js'];
+const modules = ['plan.js', 'air-service.js', 'chat-guard.js', 'security-headers.js'];
 const sharedCode = await Promise.all(modules.map(async (path) => {
   const code = await readFile(path, 'utf8');
   return code.replace(/^(?:import .*?;|export \{.*?\};)$/gm, '').replace(/^export (?=function |const )/gm, '');
