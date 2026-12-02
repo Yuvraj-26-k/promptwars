@@ -5,6 +5,7 @@ import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { RequestError, findCities, createAirLookup, answerChat, resolveChatModel } from './air-service.js';
 import { chatBodyLimit, createChatGuard } from './chat-guard.js';
+import { securityHeaders } from './security-headers.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const rootFiles = new Set(['index.html', 'styles.css', 'app.js', 'plan.js', 'forecast-chart.js', 'dom.js', 'chat.js']);
@@ -21,24 +22,6 @@ const mimeTypes = new Map([
   ['.ico', 'image/x-icon'],
   ['.woff2', 'font/woff2'],
 ]);
-const securityHeaders = {
-    'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY',
-    'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(self)',
-    'Content-Security-Policy': [
-        "default-src 'self'",
-        "script-src 'self'",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com",
-        "img-src 'self' data:",
-        "connect-src 'self'",
-        "frame-ancestors 'none'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        "form-action 'self'"
-    ].join('; ')
-};
 
 function sendJson(response, status, data) {
   response.writeHead(status, {
